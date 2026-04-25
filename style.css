@@ -1,0 +1,238 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.3s ease-in-out;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.05);
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+  text-shadow: 0 0 15px #00f2fe;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links a {
+  position: relative;
+  color: white;
+  text-decoration: none;
+}
+
+/* underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: #00f2fe;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #00f2fe;
+  text-shadow: 0 0 10px #00f2fe;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  animation: fadeIn 2s ease;
+}
+
+.hero p {
+  margin: 10px 0;
+}
+
+.hero button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #00f2fe, #4facfe);
+  color: white;
+  cursor: pointer;
+}
+
+/* Hero Button Hover */
+.hero button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 20px #00f2fe, 0 0 40px #4facfe;
+}
+
+/* Features */
+.features {
+  display: flex;
+  justify-content: space-around;
+  padding: 50px 20px;
+}
+
+/* Cards */
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  border-radius: 15px;
+  width: 30%;
+  text-align: center;
+  transform: perspective(1000px);
+}
+
+/* Card Hover (3D + Glow) */
+.card:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.05);
+  box-shadow: 0 0 25px rgba(0,242,254,0.6);
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.cta button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #00f2fe;
+  cursor: pointer;
+}
+
+/* CTA Hover */
+.cta button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00f2fe;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: rgba(0,0,0,0.3);
+}
+
+/* Footer Hover */
+footer:hover {
+  background: rgba(0,0,0,0.6);
+  box-shadow: 0 -5px 20px rgba(0,242,254,0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* Background subtle hover effect */
+body:hover {
+  background: linear-gradient(135deg, #0f2027, #203a43, #1c92d2);
+}
+
+/* Responsive */
+/* Mobile Menu - Creative Glass Style */
+@media (max-width: 768px) {
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 220px;
+    padding: 20px;
+    border-radius: 15px;
+
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nav-links li {
+    margin: 12px 0;
+    text-align: center;
+  }
+
+  .nav-links a {
+    font-size: 18px;
+    padding: 8px;
+    border-radius: 8px;
+    display: block;
+  }
+
+  /* Hover Effect */
+  .nav-links a:hover {
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    color: black;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #00f2fe;
+  }
+
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+  }
+
+  /* Hamburger animation */
+  .menu-toggle:hover {
+    color: #00f2fe;
+    transform: scale(1.2);
+  }
+}
